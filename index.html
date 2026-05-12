@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Résidence Annexe – Accueil & Accompagnement des Seniors</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green-900: #173404;
+      --green-800: #27500A;
+      --green-700: #3B6D11;
+      --green-600: #639922;
+      --green-300: #C0DD97;
+      --green-100: #EAF3DE;
+      --beige: #F7F4EE;
+      --dark: #1a1f14;
+      --text: #2e3828;
+      --muted: #5a6652;
+      --white: #ffffff;
+      --border: rgba(63, 109, 17, 0.15);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--beige);
+      color: var(--text);
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.2rem 4rem;
+      background: rgba(247,244,238,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--green-800);
+      letter-spacing: 0.02em;
+    }
+    .nav-logo span { color: var(--green-600); font-style: italic; }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      text-decoration: none; font-size: 0.88rem; font-weight: 500;
+      color: var(--muted); letter-spacing: 0.04em; text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--green-700); }
+    .nav-cta {
+      background: var(--green-700);
+      color: var(--white) !important;
+      padding: 0.55rem 1.4rem;
+      border-radius: 2rem;
+      transition: background 0.2s !important;
+    }
+    .nav-cta:hover { background: var(--green-800) !important; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding-top: 80px;
+    }
+    .hero-text {
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 5rem 4rem 5rem 4rem;
+    }
+    .hero-tag {
+      display: inline-block;
+      background: var(--green-100);
+      color: var(--green-700);
+      font-size: 0.78rem; font-weight: 500;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 0.4rem 1rem; border-radius: 2rem;
+      margin-bottom: 2rem;
+    }
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.8rem, 4vw, 4rem);
+      font-weight: 600;
+      line-height: 1.15;
+      color: var(--dark);
+      margin-bottom: 1.5rem;
+    }
+    .hero h1 em { color: var(--green-700); font-style: italic; }
+    .hero-sub {
+      font-size: 1.05rem; color: var(--muted);
+      max-width: 440px; line-height: 1.8;
+      margin-bottom: 2.5rem;
+    }
+    .hero-actions { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--green-700); color: var(--white);
+      padding: 0.85rem 2rem; border-radius: 2rem;
+      text-decoration: none; font-size: 0.95rem; font-weight: 500;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-primary:hover { background: var(--green-800); transform: translateY(-1px); }
+    .btn-ghost {
+      color: var(--green-700); text-decoration: none;
+      font-size: 0.95rem; font-weight: 500;
+      display: flex; align-items: center; gap: 0.4rem;
+    }
+    .btn-ghost::after { content: '→'; }
+    .btn-ghost:hover { color: var(--green-800); }
+
+    .hero-visual {
+      background: var(--green-800);
+      position: relative; overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .hero-pattern {
+      position: absolute; inset: 0;
+      background-image:
+        radial-gradient(circle at 30% 40%, rgba(144,200,60,0.12) 0%, transparent 50%),
+        radial-gradient(circle at 80% 70%, rgba(39,80,10,0.5) 0%, transparent 60%);
+    }
+    .hero-card {
+      position: relative; z-index: 1;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 1.5rem;
+      padding: 2.5rem;
+      max-width: 340px;
+      backdrop-filter: blur(4px);
+    }
+    .hero-card-icon {
+      width: 56px; height: 56px; border-radius: 50%;
+      background: var(--green-300);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.6rem; margin-bottom: 1.5rem;
+    }
+    .hero-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem; color: var(--white);
+      margin-bottom: 0.75rem;
+    }
+    .hero-card p { font-size: 0.88rem; color: rgba(255,255,255,0.65); line-height: 1.7; }
+    .hero-stats {
+      display: flex; gap: 1.5rem; margin-top: 2rem;
+      padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.12);
+    }
+    .stat-item { text-align: center; }
+    .stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem; font-weight: 600; color: var(--green-300);
+      display: block;
+    }
+    .stat-label { font-size: 0.75rem; color: rgba(255,255,255,0.5); }
+
+    /* ── SECTION TITLES ── */
+    .section { padding: 6rem 4rem; }
+    .section-label {
+      font-size: 0.75rem; font-weight: 500;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--green-600); margin-bottom: 0.75rem;
+    }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 3vw, 2.8rem);
+      font-weight: 600; color: var(--dark);
+      line-height: 1.2; margin-bottom: 1rem;
+    }
+    .section-title em { color: var(--green-700); font-style: italic; }
+    .section-sub { color: var(--muted); max-width: 520px; line-height: 1.8; }
+
+    /* ── PRÉSENTATION ── */
+    .about { background: var(--white); }
+    .about-inner {
+      display: grid; grid-template-columns: 1fr 1.2fr; gap: 5rem; align-items: center;
+    }
+    .about-text { }
+    .about-text p { color: var(--muted); margin-top: 1.5rem; line-height: 1.9; }
+    .values {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2rem;
+    }
+    .value-chip {
+      background: var(--green-100);
+      border-radius: 0.75rem; padding: 1rem 1.2rem;
+    }
+    .value-chip .chip-icon { font-size: 1.3rem; margin-bottom: 0.5rem; }
+    .value-chip h4 { font-size: 0.88rem; font-weight: 500; color: var(--green-800); }
+    .about-visual {
+      background: var(--green-100); border-radius: 2rem; padding: 3rem;
+      display: flex; flex-direction: column; gap: 1rem;
+    }
+    .timeline-item {
+      display: flex; gap: 1rem; align-items: flex-start;
+    }
+    .tl-dot {
+      width: 12px; height: 12px; border-radius: 50%;
+      background: var(--green-600); margin-top: 6px; flex-shrink: 0;
+    }
+    .tl-content h4 { font-size: 0.95rem; font-weight: 500; color: var(--dark); }
+    .tl-content p { font-size: 0.85rem; color: var(--muted); }
+    .tl-line {
+      width: 2px; height: 24px; background: var(--green-300);
+      margin-left: 5px;
+    }
+
+    /* ── SERVICES ── */
+    .services { background: var(--beige); }
+    .services-header { margin-bottom: 3.5rem; }
+    .services-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
+    }
+    .service-card {
+      background: var(--white);
+      border-radius: 1.5rem; padding: 2rem;
+      border: 1px solid var(--border);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .service-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(63,109,17,0.08); }
+    .service-icon {
+      width: 52px; height: 52px; border-radius: 50%;
+      background: var(--green-100); display: flex; align-items: center;
+      justify-content: center; font-size: 1.4rem; margin-bottom: 1.25rem;
+    }
+    .service-card h3 {
+      font-size: 1.05rem; font-weight: 500; color: var(--dark);
+      margin-bottom: 0.5rem;
+    }
+    .service-card p { font-size: 0.88rem; color: var(--muted); line-height: 1.8; }
+
+    /* ── GALERIE ── */
+    .gallery { background: var(--green-900); padding: 6rem 4rem; }
+    .gallery .section-label { color: var(--green-300); }
+    .gallery .section-title { color: var(--white); }
+    .gallery .section-title em { color: var(--green-300); }
+    .gallery .section-sub { color: rgba(255,255,255,0.55); }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      grid-template-rows: 220px 220px;
+      gap: 1rem; margin-top: 3rem;
+    }
+    .gallery-item {
+      border-radius: 1rem; overflow: hidden;
+      position: relative; background: var(--green-800);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .gallery-item:first-child { grid-row: 1 / 3; }
+    .gallery-placeholder {
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 0.75rem; height: 100%; width: 100%;
+      color: rgba(255,255,255,0.35);
+    }
+    .gallery-placeholder .ph-icon { font-size: 2rem; }
+    .gallery-placeholder span { font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; }
+    .gallery-note {
+      margin-top: 1.5rem;
+      color: rgba(255,255,255,0.4); font-size: 0.83rem; font-style: italic;
+    }
+
+    /* ── CONTACT ── */
+    .contact { background: var(--white); }
+    .contact-inner {
+      display: grid; grid-template-columns: 1fr 1.4fr; gap: 5rem; align-items: start;
+    }
+    .contact-info p { color: var(--muted); margin-top: 1.5rem; line-height: 1.9; }
+    .contact-details { margin-top: 2rem; display: flex; flex-direction: column; gap: 1rem; }
+    .contact-row { display: flex; align-items: center; gap: 1rem; }
+    .c-icon {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: var(--green-100); display: flex; align-items: center;
+      justify-content: center; font-size: 1.1rem; flex-shrink: 0;
+    }
+    .c-label { font-size: 0.75rem; color: var(--muted); }
+    .c-value { font-size: 0.95rem; font-weight: 500; color: var(--dark); }
+
+    .contact-form { display: flex; flex-direction: column; gap: 1.25rem; }
+    .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+    .form-group label { font-size: 0.82rem; font-weight: 500; color: var(--muted); }
+    .form-group input, .form-group textarea, .form-group select {
+      border: 1px solid var(--border);
+      border-radius: 0.75rem; padding: 0.85rem 1rem;
+      font-family: inherit; font-size: 0.95rem;
+      background: var(--beige); color: var(--dark);
+      transition: border-color 0.2s;
+      outline: none;
+    }
+    .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+      border-color: var(--green-600);
+    }
+    .form-group textarea { resize: vertical; min-height: 120px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-submit {
+      background: var(--green-700); color: var(--white);
+      border: none; border-radius: 2rem;
+      padding: 1rem 2rem; font-size: 1rem; font-weight: 500;
+      font-family: inherit; cursor: pointer;
+      transition: background 0.2s;
+      text-align: center;
+    }
+    .form-submit:hover { background: var(--green-800); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--dark); color: rgba(255,255,255,0.5);
+      padding: 3rem 4rem;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 1rem;
+    }
+    .footer-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem; color: var(--white); font-weight: 600;
+    }
+    .footer-logo span { color: var(--green-300); font-style: italic; }
+    .footer-links { display: flex; gap: 2rem; list-style: none; }
+    .footer-links a { text-decoration: none; color: rgba(255,255,255,0.4); font-size: 0.85rem; }
+    .footer-links a:hover { color: var(--green-300); }
+    .footer-copy { font-size: 0.8rem; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+      .hero { grid-template-columns: 1fr; min-height: auto; }
+      .hero-text { padding: 6rem 1.5rem 3rem; }
+      .hero-visual { min-height: 320px; }
+      .section { padding: 4rem 1.5rem; }
+      .about-inner, .contact-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+      .services-grid { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+      .gallery-item:first-child { grid-row: auto; grid-column: 1 / -1; }
+      .gallery { padding: 4rem 1.5rem; }
+      footer { flex-direction: column; text-align: center; padding: 2rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Résidence <span>Annexe</span></div>
+  <ul class="nav-links">
+    <li><a href="#presentation">À propos</a></li>
+    <li><a href="#services">Nos services</a></li>
+    <li><a href="#galerie">Galerie</a></li>
+    <li><a href="#contact" class="nav-cta">Nous contacter</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <span class="hero-tag">Accueil & accompagnement des seniors</span>
+    <h1>Un cadre de vie <em>chaleureux</em> pour vos proches</h1>
+    <p class="hero-sub">Résidence Annexe vous offre un environnement bienveillant, sécurisé et humain pour accompagner les seniors dans leur quotidien avec dignité et confort.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">Prendre contact</a>
+      <a href="#services" class="btn-ghost">Découvrir nos services</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-pattern"></div>
+    <div class="hero-card">
+      <div class="hero-card-icon">🌿</div>
+      <h3>Un lieu pensé pour le bien-être</h3>
+      <p>Chaque détail est conçu pour que vos proches se sentent chez eux, entourés et en sécurité.</p>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <span class="stat-num">15+</span>
+          <span class="stat-label">Années d'expérience</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">24/7</span>
+          <span class="stat-label">Accompagnement</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">100%</span>
+          <span class="stat-label">Bienveillance</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRÉSENTATION -->
+<section class="section about" id="presentation">
+  <div class="about-inner">
+    <div class="about-text">
+      <p class="section-label">Notre histoire</p>
+      <h2 class="section-title">Une maison, <em>pas une institution</em></h2>
+      <p>Résidence Annexe est née d'une conviction simple : les seniors méritent un environnement à taille humaine, où chaque personne est reconnue, écoutée et accompagnée avec soin.</p>
+      <p>Notre équipe dévouée veille chaque jour à créer une atmosphère familiale, chaleureuse et stimulante, respectant l'autonomie et les rythmes de vie de chacun.</p>
+      <div class="values">
+        <div class="value-chip">
+          <div class="chip-icon">🤝</div>
+          <h4>Bienveillance</h4>
+        </div>
+        <div class="value-chip">
+          <div class="chip-icon">🛡️</div>
+          <h4>Sécurité</h4>
+        </div>
+        <div class="value-chip">
+          <div class="chip-icon">🌱</div>
+          <h4>Autonomie</h4>
+        </div>
+        <div class="value-chip">
+          <div class="chip-icon">💬</div>
+          <h4>Écoute</h4>
+        </div>
+      </div>
+    </div>
+    <div class="about-visual">
+      <div class="timeline-item">
+        <div class="tl-dot"></div>
+        <div class="tl-content">
+          <h4>Accueil personnalisé</h4>
+          <p>Chaque résident bénéficie d'un projet de vie individualisé dès son arrivée.</p>
+        </div>
+      </div>
+      <div class="tl-line"></div>
+      <div class="timeline-item">
+        <div class="tl-dot"></div>
+        <div class="tl-content">
+          <h4>Équipe qualifiée</h4>
+          <p>Des professionnels de santé et du soin présents en permanence.</p>
+        </div>
+      </div>
+      <div class="tl-line"></div>
+      <div class="timeline-item">
+        <div class="tl-dot"></div>
+        <div class="tl-content">
+          <h4>Lien avec les familles</h4>
+          <p>Communication régulière et transparente avec les proches des résidents.</p>
+        </div>
+      </div>
+      <div class="tl-line"></div>
+      <div class="timeline-item">
+        <div class="tl-dot"></div>
+        <div class="tl-content">
+          <h4>Cadre de vie agréable</h4>
+          <p>Espaces verts, salles communes lumineuses et chambres confortables.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="section services" id="services">
+  <div class="services-header">
+    <p class="section-label">Ce que nous proposons</p>
+    <h2 class="section-title">Nos <em>services</em></h2>
+    <p class="section-sub">Un accompagnement global, adapté à chaque situation et à chaque étape de la vie.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">🏠</div>
+      <h3>Hébergement permanent</h3>
+      <p>Des chambres confortables et personnalisées, dans un cadre sécurisé et chaleureux, pour un séjour à long terme.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🕐</div>
+      <h3>Accueil temporaire</h3>
+      <p>Séjours de court ou moyen terme pour les périodes de convalescence ou pour soulager les aidants familiaux.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🍽️</div>
+      <h3>Restauration & nutrition</h3>
+      <p>Repas équilibrés et adaptés aux besoins de chaque résident, préparés quotidiennement avec soin.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🎨</div>
+      <h3>Activités & animations</h3>
+      <p>Programme d'activités variées pour maintenir le lien social, stimuler la mémoire et favoriser le bien-être.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">💊</div>
+      <h3>Suivi médical</h3>
+      <p>Coordination avec les professionnels de santé, aide à la prise de médicaments et suivi personnalisé.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🌳</div>
+      <h3>Espaces extérieurs</h3>
+      <p>Jardins aménagés et accessibles pour profiter du grand air et de la nature en toute sérénité.</p>
+    </div>
+  </div>
+</section>
+
+<!-- GALERIE -->
+<section class="gallery" id="galerie">
+  <p class="section-label">Notre cadre de vie</p>
+  <h2 class="section-title">La <em>résidence</em> en images</h2>
+  <p class="section-sub">Découvrez nos espaces de vie, nos jardins et notre ambiance chaleureuse.</p>
+  <div class="gallery-grid">
+    <div class="gallery-item">
+      <div class="gallery-placeholder">
+        <span class="ph-icon">🌿</span>
+        <span>Jardin & espaces verts</span>
+      </div>
+    </div>
+    <div class="gallery-item">
+      <div class="gallery-placeholder">
+        <span class="ph-icon">🛋️</span>
+        <span>Salon commun</span>
+      </div>
+    </div>
+    <div class="gallery-item">
+      <div class="gallery-placeholder">
+        <span class="ph-icon">🏡</span>
+        <span>Chambres</span>
+      </div>
+    </div>
+    <div class="gallery-item">
+      <div class="gallery-placeholder">
+        <span class="ph-icon">🎶</span>
+        <span>Salle d'activités</span>
+      </div>
+    </div>
+    <div class="gallery-item">
+      <div class="gallery-placeholder">
+        <span class="ph-icon">🍽️</span>
+        <span>Salle à manger</span>
+      </div>
+    </div>
+  </div>
+  <p class="gallery-note">* Remplacez ces blocs par vos propres photos dans le code HTML</p>
+</section>
+
+<!-- CONTACT -->
+<section class="section contact" id="contact">
+  <div class="contact-inner">
+    <div class="contact-info">
+      <p class="section-label">Nous écrire</p>
+      <h2 class="section-title">Prenons <em>contact</em></h2>
+      <p>Vous avez des questions sur nos services, nos disponibilités ou nos tarifs ? Notre équipe est à votre écoute pour vous accompagner dans votre démarche.</p>
+      <div class="contact-details">
+        <div class="contact-row">
+          <div class="c-icon">📍</div>
+          <div>
+            <div class="c-label">Adresse</div>
+            <div class="c-value">12 rue des Tilleuls, 67700 Saverne</div>
+          </div>
+        </div>
+        <div class="contact-row">
+          <div class="c-icon">📞</div>
+          <div>
+            <div class="c-label">Téléphone</div>
+            <div class="c-value">03 88 00 00 00</div>
+          </div>
+        </div>
+        <div class="contact-row">
+          <div class="c-icon">✉️</div>
+          <div>
+            <div class="c-label">Email</div>
+            <div class="c-value">contact@residence-annexe.fr</div>
+          </div>
+        </div>
+        <div class="contact-row">
+          <div class="c-icon">🕐</div>
+          <div>
+            <div class="c-label">Horaires d'accueil</div>
+            <div class="c-value">Lun – Ven : 9h – 17h</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <form class="contact-form" onsubmit="handleSubmit(event)">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Prénom</label>
+          <input type="text" placeholder="Marie" required />
+        </div>
+        <div class="form-group">
+          <label>Nom</label>
+          <input type="text" placeholder="Dupont" required />
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" placeholder="marie.dupont@email.com" required />
+      </div>
+      <div class="form-group">
+        <label>Téléphone</label>
+        <input type="tel" placeholder="06 00 00 00 00" />
+      </div>
+      <div class="form-group">
+        <label>Objet de votre demande</label>
+        <select>
+          <option>Informations générales</option>
+          <option>Demande de visite</option>
+          <option>Tarifs et disponibilités</option>
+          <option>Admission d'un proche</option>
+          <option>Autre</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Message</label>
+        <textarea placeholder="Décrivez votre situation ou votre demande…"></textarea>
+      </div>
+      <button type="submit" class="form-submit">Envoyer le message</button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Résidence <span>Annexe</span></div>
+  <ul class="footer-links">
+    <li><a href="#presentation">À propos</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#galerie">Galerie</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <p class="footer-copy">© 2025 Résidence Annexe. Tous droits réservés.</p>
+</footer>
+
+<script>
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('.form-submit');
+    btn.textContent = '✓ Message envoyé !';
+    btn.style.background = '#3B6D11';
+    setTimeout(() => {
+      btn.textContent = 'Envoyer le message';
+      btn.style.background = '';
+      e.target.reset();
+    }, 3000);
+  }
+</script>
+</body>
+</html>
